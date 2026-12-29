@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
   if (res.ok) {
     response.cookies.set("refreshToken", data.accessToken, {
       httpOnly: true,
-      secure: true,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       maxAge: 7 * 24 * 60 * 60,
       path: "/",

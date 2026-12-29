@@ -15,6 +15,9 @@ build/
 *.log
 logs
 
+# local dev database
+.mongo-data/
+
 # vercel
 .vercel/
 

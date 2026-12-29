@@ -5,12 +5,15 @@ const userSchema = new mongoose.Schema(
     name: {
       type: String,
       required: [true, "User name is required"],
+      trim: true,
     },
 
     email: {
       type: String,
       required: [true, "Email is required"],
       unique: true,
+      lowercase: true,
+      trim: true,
     },
 
     password: {
@@ -20,7 +23,7 @@ const userSchema = new mongoose.Schema(
 
     role: {
       type: String,
-      enum: ["admin", "employee", "hr", "manager"],
+      enum: ["super_admin", "admin", "employee", "hr", "manager"],
       default: "employee",
       required: true,
     },

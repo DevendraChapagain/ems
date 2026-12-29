@@ -43,8 +43,8 @@ export async function getTasks(req, res) {
   try {
     let tasks;
 
-    if (req.user.role === "admin" || req.user.role === "manager") {
-      // admin and manager see all tasks
+    if (["super_admin", "admin", "manager"].includes(req.user.role)) {
+      // super admin, admin and manager see all tasks
       tasks = await Task.find()
         .populate("assignedTo", "name email role")
         .populate("assignedBy", "name email")
@@ -81,7 +81,7 @@ export async function updateTask(req, res) {
     }
 
     if (req.user.role === "employee") {
-      // employee can only update their own task status
+      // employee can only update their own task status (super_admin/admin/manager can update all fields)
       if (task.assignedTo.toString() !== req.user._id.toString()) {
         return res.status(403).json({
           message: "Access denied. This task is not assigned to you.",

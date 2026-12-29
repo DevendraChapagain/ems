@@ -1,44 +1,41 @@
 import express from "express";
 import {
-    createUser,
-    getUsers,
-    getUserById,
-    updateUser,
-    deleteUser,
+  createUser,
+  getUsers,
+  getUserById,
+  updateUser,
+  deleteUser,
 } from "../controller/user.controller.js";
 
 import { verifyToken, authorizeRoles } from "../middleware/auth.middleware.js";
 
 const userRouter = express.Router();
 
-// ────────────────────────────────
-// CREATE USER (Admin / HR only)
-// ────────────────────────────────
-userRouter.post("/", verifyToken, authorizeRoles("admin", "hr"), createUser);
+const canManageUsers = authorizeRoles("super_admin", "admin", "hr");
 
 // ────────────────────────────────
-// GET ALL USERS (Admin / HR only)
+// CREATE USER (Super Admin / Admin / HR)
 // ────────────────────────────────
-userRouter.get("/", verifyToken, authorizeRoles("admin", "hr"), getUsers);
+userRouter.post("/", verifyToken, canManageUsers, createUser);
 
 // ────────────────────────────────
-// GET SINGLE USER
+// GET ALL USERS (Super Admin / Admin / HR)
 // ────────────────────────────────
-userRouter.get("/:id", verifyToken, authorizeRoles("admin", "hr"), getUserById);
+userRouter.get("/", verifyToken, canManageUsers, getUsers);
 
 // ────────────────────────────────
-// UPDATE USER
+// GET SINGLE USER (Super Admin / Admin / HR)
 // ────────────────────────────────
-userRouter.put("/:id", verifyToken, authorizeRoles("admin", "hr"), updateUser);
+userRouter.get("/:id", verifyToken, canManageUsers, getUserById);
 
 // ────────────────────────────────
-// DELETE USER
+// UPDATE USER (Super Admin / Admin / HR)
 // ────────────────────────────────
-userRouter.delete(
-    "/:id",
-    verifyToken,
-    authorizeRoles("admin", "hr"),
-    deleteUser,
-);
+userRouter.put("/:id", verifyToken, canManageUsers, updateUser);
+
+// ────────────────────────────────
+// DELETE USER (Super Admin / Admin / HR)
+// ────────────────────────────────
+userRouter.delete("/:id", verifyToken, canManageUsers, deleteUser);
 
 export default userRouter;

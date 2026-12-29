@@ -1,5 +1,11 @@
 import dotenv from "dotenv";
-dotenv.config();
+import path from "path";
+import { fileURLToPath } from "url";
+
+// Always load Backend/.env regardless of the working directory the process
+// was started from. Existing environment variables take precedence.
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 if (!process.env.MONGO_URL) {
   throw new Error("MONGO_URL is not defined in environment variables");

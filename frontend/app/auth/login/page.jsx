@@ -35,7 +35,7 @@ export default function Login() {
         sessionStorage.setItem("accessToken", accessToken);
         sessionStorage.setItem("user", JSON.stringify(user));
 
-        if (user.role === "admin") {
+        if (user.role === "super_admin" || user.role === "admin") {
           router.push("/admin/dashboard");
         } else if (user.role === "manager") {
           router.push("/manager/dashboard");
